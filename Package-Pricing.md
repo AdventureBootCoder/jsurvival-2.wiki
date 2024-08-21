@@ -2,6 +2,9 @@ This section is dedicated to any server owners that wish to balance out EZ radio
 
 Below is an example of how this is executed via Lua.
 
+
+***
+
 The pricing table:
 
 `local Prices = { ["steel"] = 200, ["aluminum"] = 250, ["explosives"] = 500, ["mini bounding mines"] = 600, ["satchel charges"] = 800,
@@ -19,7 +22,12 @@ The pricing table:
     ["black powder weaponry"] = 220, ["batteries"] = 125, ["timebombs"] = 540, ["headsets"] = 800, ["sticky bomb"] = 420, ["medkits"] = 600,
     ["flares"] = 300, ["glowsticks"] = 200, ["detpacks"] = 400, ["dynamite"] = 360, ["mini grenades"] = 600, ["uranium"] = 65000, ["silver"] = 750, ["copper"] = 300, ["wood"] = 50, ["organics"] = 125, ["fuel"] = 120, ["chemicals"] = 500, ["concrete"] = 1000, ["rubber"] = 250, ["buggy"] = 2350, ["airboat"] = 1980, ["willy jeep"] = 2480, ["kuebelwagen"] = 2180, ["willy jeep m1919"] = 3540, ["kuebelwagen mg34"] = 3200
 }`
+
+***
+
 This hook checks if your request is possible based on your JBux wallet vs the package price.
+
+***
 `hook.Add("JMod_CanRadioRequest", "JBuxBalanceCheck", function(ply, transceiver, pkg)
     local bal = JSMod.JBuxList[ply:SteamID()] or 0
     local price = Prices[pkg] or 0
@@ -28,7 +36,9 @@ This hook checks if your request is possible based on your JBux wallet vs the pa
          return false, "You cannot afford this package yet! You need "..Prices[pkg] - bal.." more JBux!" 
     end
 end)`
+***
 If the above returns true(i.e. not false), then the hook below deducts the balance from your JBux wallet.
 `hook.Add("JMod_RadioDelivery", "JBuxBalanceDeduct", function(ply, transceiver, pkg, time, pos)
     if JSMod.JBuxList[ply:SteamID()] and Prices[pkg] then GAMEMODE:SetJBux(ply, (JSMod.JBuxList[ply:SteamID()] - Prices[pkg]), false) end
 end)`
+***
