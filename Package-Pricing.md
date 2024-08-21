@@ -1,4 +1,4 @@
-This section is dedicated to any server owners that wish to balance out EZ radio usage.
+This section is dedicated to any server owners that wish to balance out EZ radio usage by making packages cost JBux.
 
 Below is an example of how this is executed via Lua.
 
@@ -20,7 +20,7 @@ local Prices = { ["steel"] = 200, ["aluminum"] = 250, ["explosives"] = 500, ["mi
     ["diamond"] = 1000, ["platinum"] = 2000, ["tungsten"] = 150, ["ammo"] = 800, ["smoke grenades"] = 1040, ["rations"] = 300, 
     ["advanced textiles"] = 130, ["incendiary grenades"] = 2100, ["resource crate"] = 10, ["night vision goggles"] = 1560, ["coal"] = 100,
     ["black powder weaponry"] = 220, ["batteries"] = 125, ["timebombs"] = 540, ["headsets"] = 800, ["sticky bomb"] = 420, ["medkits"] = 600,
-    ["flares"] = 300, ["glowsticks"] = 200, ["detpacks"] = 400, ["dynamite"] = 360, ["mini grenades"] = 600, ["uranium"] = 65000, ["silver"] = 750, ["copper"] = 300, ["wood"] = 50, ["organics"] = 125, ["fuel"] = 120, ["chemicals"] = 500, ["concrete"] = 1000, ["rubber"] = 250, ["buggy"] = 2350, ["airboat"] = 1980, ["willy jeep"] = 2480, ["kuebelwagen"] = 2180, ["willy jeep m1919"] = 3540, ["kuebelwagen mg34"] = 3200
+    ["flares"] = 300, ["glowsticks"] = 200, ["detpacks"] = 400, ["dynamite"] = 360, ["mini grenades"] = 600, ["uranium"] = 65000, ["silver"] = 750, ["copper"] = 300, ["wood"] = 50, ["organics"] = 125, ["fuel"] = 120, ["chemicals"] = 500, ["concrete"] = 1000, ["rubber"] = 250, ["buggy"] = 2350, ["airboat"] = 1980
 }
 --The code below checks if the price is greater than your JBux balance.
 hook.Add("JMod_CanRadioRequest", "JBuxBalanceCheck", function(ply, transceiver, pkg)
@@ -34,4 +34,4 @@ end)
 --If the above returns true(i.e. not false), then the hook below deducts the balance from your JBux wallet.
 hook.Add("JMod_RadioDelivery", "JBuxBalanceDeduct", function(ply, transceiver, pkg, time, pos)
     if JSMod.JBuxList[ply:SteamID()] and Prices[pkg] then GAMEMODE:SetJBux(ply, (JSMod.JBuxList[ply:SteamID()] - Prices[pkg]), false) end
-end)```
+end)
